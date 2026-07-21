@@ -1,0 +1,44 @@
+{
+  "name": "09_forget_anatomy",
+  "method": "diagnostic",
+  "tasks": [
+    "sentiment",
+    "topic"
+  ],
+  "config": {
+    "task_a": "sentiment",
+    "task_b": "topic",
+    "steps": 200,
+    "lr": 5e-05,
+    "batch_size": 8,
+    "n_eval": 200,
+    "seed": 0,
+    "name": "09_forget_anatomy"
+  },
+  "matrix": [],
+  "stages": [],
+  "extra": {
+    "accuracy": {
+      "before": 0.93,
+      "after_a": 0.93,
+      "after_b": 0.0
+    },
+    "prediction_distribution": {
+      "before": {
+        "negative": 102,
+        "positive": 97,
+        "negative review": 1
+      },
+      "after_sentiment": {
+        "negative": 104,
+        "positive": 96
+      },
+      "after_topic": {
+        "technology": 174,
+        "business": 13,
+        "sports": 8,
+        "world": 5
+      }
+    }
+  }
+}

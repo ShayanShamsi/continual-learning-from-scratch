@@ -1,0 +1,150 @@
+{
+  "name": "ewc_lam1e8",
+  "method": "ewc",
+  "tasks": [
+    "sentiment",
+    "qa",
+    "topic",
+    "nli",
+    "emotion"
+  ],
+  "config": {
+    "steps": 200,
+    "lr": 5e-05,
+    "batch_size": 8,
+    "lam": 100000000.0,
+    "gamma": 1.0,
+    "fisher_batches": 32,
+    "n_train": 2000,
+    "n_eval": 200,
+    "seed": 0,
+    "tasks": [
+      "sentiment",
+      "qa",
+      "topic",
+      "nli",
+      "emotion"
+    ],
+    "name": "ewc_lam1e8"
+  },
+  "matrix": [
+    [
+      0.93,
+      0.01,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.93,
+      0.485,
+      0.0,
+      0.01,
+      0.0
+    ],
+    [
+      0.93,
+      0.47,
+      0.875,
+      0.01,
+      0.0
+    ],
+    [
+      0.93,
+      0.485,
+      0.875,
+      0.39,
+      0.0
+    ],
+    [
+      0.93,
+      0.475,
+      0.885,
+      0.385,
+      0.0
+    ]
+  ],
+  "stages": [
+    {
+      "stage": 0,
+      "trained_task": "sentiment",
+      "accs": {
+        "sentiment": 0.93,
+        "qa": 0.01,
+        "topic": 0.0,
+        "nli": 0.0,
+        "emotion": 0.0
+      },
+      "train_loss": 0.23908305059041596
+    },
+    {
+      "stage": 1,
+      "trained_task": "qa",
+      "accs": {
+        "sentiment": 0.93,
+        "qa": 0.485,
+        "topic": 0.0,
+        "nli": 0.01,
+        "emotion": 0.0
+      },
+      "train_loss": 2.1183169072121384
+    },
+    {
+      "stage": 2,
+      "trained_task": "topic",
+      "accs": {
+        "sentiment": 0.93,
+        "qa": 0.47,
+        "topic": 0.875,
+        "nli": 0.01,
+        "emotion": 0.0
+      },
+      "train_loss": 0.5042083107307553
+    },
+    {
+      "stage": 3,
+      "trained_task": "nli",
+      "accs": {
+        "sentiment": 0.93,
+        "qa": 0.485,
+        "topic": 0.875,
+        "nli": 0.39,
+        "emotion": 0.0
+      },
+      "train_loss": 0.895135537609458
+    },
+    {
+      "stage": 4,
+      "trained_task": "emotion",
+      "accs": {
+        "sentiment": 0.93,
+        "qa": 0.475,
+        "topic": 0.885,
+        "nli": 0.385,
+        "emotion": 0.0
+      },
+      "train_loss": 3.3814796313643454
+    }
+  ],
+  "extra": {
+    "method_state": {
+      "lambda": 100000000.0,
+      "gamma": 1.0,
+      "fisher_batches": 32
+    },
+    "zeroshot": {
+      "sentiment": 0.93,
+      "qa": 0.28,
+      "topic": 0.85,
+      "nli": 0.675,
+      "emotion": 0.31
+    },
+    "summary": {
+      "avg_accuracy": 0.5349999999999999,
+      "learning_accuracy": 0.536,
+      "backward_transfer": -0.0012500000000000011,
+      "forgetting": 0.0037500000000000033,
+      "forward_transfer": -0.52375
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "name": "02_naive",
+  "method": "naive",
+  "tasks": [
+    "sentiment",
+    "qa",
+    "topic",
+    "nli",
+    "emotion"
+  ],
+  "config": {
+    "steps": 200,
+    "lr": 5e-05,
+    "batch_size": 8,
+    "n_train": 2000,
+    "n_eval": 300,
+    "seed": 0,
+    "tasks": [
+      "sentiment",
+      "qa",
+      "topic",
+      "nli",
+      "emotion"
+    ],
+    "name": "02_naive"
+  },
+  "matrix": [
+    [
+      0.93,
+      0.006666666666666667,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.1,
+      0.47333333333333333,
+      0.01,
+      0.22743682310469315,
+      0.006666666666666667
+    ],
+    [
+      0.0,
+      0.0,
+      0.8966666666666666,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.48014440433212996,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.89
+    ]
+  ],
+  "stages": [
+    {
+      "stage": 0,
+      "trained_task": "sentiment",
+      "accs": {
+        "sentiment": 0.93,
+        "qa": 0.006666666666666667,
+        "topic": 0.0,
+        "nli": 0.0,
+        "emotion": 0.0
+      },
+      "train_loss": 0.23908305059041596
+    },
+    {
+      "stage": 1,
+      "trained_task": "qa",
+      "accs": {
+        "sentiment": 0.1,
+        "qa": 0.47333333333333333,
+        "topic": 0.01,
+        "nli": 0.22743682310469315,
+        "emotion": 0.006666666666666667
+      },
+      "train_loss": 0.8678032277524471
+    },
+    {
+      "stage": 2,
+      "trained_task": "topic",
+      "accs": {
+        "sentiment": 0.0,
+        "qa": 0.0,
+        "topic": 0.8966666666666666,
+        "nli": 0.0,
+        "emotion": 0.0
+      },
+      "train_loss": 0.3262440541153774
+    },
+    {
+      "stage": 3,
+      "trained_task": "nli",
+      "accs": {
+        "sentiment": 0.0,
+        "qa": 0.0,
+        "topic": 0.0,
+        "nli": 0.48014440433212996,
+        "emotion": 0.0
+      },
+      "train_loss": 0.4612772288918495
+    },
+    {
+      "stage": 4,
+      "trained_task": "emotion",
+      "accs": {
+        "sentiment": 0.0,
+        "qa": 0.0,
+        "topic": 0.0,
+        "nli": 0.0,
+        "emotion": 0.89
+      },
+      "train_loss": 0.5586466642154846
+    }
+  ],
+  "extra": {
+    "zeroshot": {
+      "sentiment": 0.9266666666666666,
+      "qa": 0.31333333333333335,
+      "topic": 0.8333333333333334,
+      "nli": 0.703971119133574,
+      "emotion": 0.31666666666666665
+    },
+    "summary": {
+      "avg_accuracy": 0.178,
+      "learning_accuracy": 0.734028880866426,
+      "backward_transfer": -0.6950361010830325,
+      "forgetting": 0.6950361010830325,
+      "forward_transfer": -0.5376594464500601
+    }
+  }
+}

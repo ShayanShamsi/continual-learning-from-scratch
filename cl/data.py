@@ -22,15 +22,15 @@ import re
 import torch
 from datasets import load_dataset
 
-# How many examples we keep per task. Small on purpose: the video needs runs that
-# finish in minutes, and forgetting is if anything easier to see with less data.
+# How many examples we keep per task. Small on purpose: runs finish in minutes,
+# and forgetting is if anything easier to see with less data.
 N_TRAIN = 2000
 N_EVAL = 300
 
 # Stream order matters, and not only a little. `qa` sits SECOND on purpose: it is
 # the one free-form task, and running it last would partially undo the label-space
 # collapse the classification tasks cause, making the final row look deceptively
-# healthy. Try `--tasks sentiment topic nli emotion qa` on camera to see it.
+# healthy. Try `--tasks sentiment topic nli emotion qa` to see it.
 TASK_ORDER = ["sentiment", "qa", "topic", "nli", "emotion"]
 
 # Longest answer we ever need to generate for a task. Keeping this tight makes
@@ -132,7 +132,7 @@ TASKS = {
     #   math       GSM8K without chain of thought is simply out of reach for a 0.5B
     #              model (~5% before and after training). A task the model cannot
     #              learn has nothing to forget, so it teaches nothing here — but it
-    #              is worth showing on camera once, as a lesson in picking benchmarks.
+    #              is worth trying once, as a lesson in picking benchmarks.
     #   paraphrase MRPC, a fine extra task if you want a 6-stage stream.
     "math":       dict(hf=("openai/gsm8k", "main"), train="train", eval="test", fmt=_fmt_math),
     "paraphrase": dict(hf=("nyu-mll/glue", "mrpc"), train="train", eval="validation",

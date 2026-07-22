@@ -1,12 +1,10 @@
 # Continual Learning From Scratch
 
-Companion code for the YouTube tutorial. We take a small instruction-tuned LLM
-(`Qwen/Qwen2.5-0.5B-Instruct`), finetune it on a stream of five tasks one after the
-other, watch it catastrophically forget — and then fix it four different ways, each
-implemented from scratch in plain PyTorch.
+We take a small instruction-tuned LLM (`Qwen/Qwen2.5-0.5B-Instruct`), finetune it on
+a stream of five tasks one after the other, watch it catastrophically forget — and
+then fix it four different ways, each implemented from scratch in plain PyTorch.
 
-No `Trainer`, no TRL, no continual-learning library. Every method is ~40 lines you
-can read on screen.
+No `Trainer`, no TRL, no continual-learning library. Every method is ~40 readable lines.
 
 ## The stream
 
@@ -18,7 +16,7 @@ can read on screen.
 | 4 | `nli` | RTE | `yes` / `no` |
 | 5 | `emotion` | dair-ai/emotion | one of six emotion words |
 
-Two choices here were made the hard way, and both are worth a minute on camera:
+Two choices here were made the hard way, and both are worth knowing about:
 
 - **`qa` sits second, not last.** It is the only free-form task, and running it
   last partially *undoes* the label-space collapse the classification tasks cause —
@@ -53,7 +51,7 @@ Read the table like this:
 | low | low | too rigid to learn anything new — **EWC with λ far too large** |
 | high | low | the method actually works |
 
-## The scripts, in video order
+## The scripts, in order
 
 | script | what it teaches |
 |---|---|
@@ -84,9 +82,9 @@ reg.after_backward(model)                  # correction applied straight to .gra
 reg.after_task(model, tokenizer, examples) # consolidate when a task ends (EWC's Fisher)
 ```
 
-EWC uses `after_backward` rather than `extra_loss` for a practical reason worth
-explaining on camera: its penalty is quadratic, so its gradient is
-`lambda * F * (theta - theta*)` in closed form. Adding that to `.grad` directly
+EWC uses `after_backward` rather than `extra_loss` for a practical reason: its
+penalty is quadratic, so its gradient is `lambda * F * (theta - theta*)` in closed
+form. Adding that to `.grad` directly
 gives identical maths without asking autograd to keep a float32 copy of all 500M
 parameters alive — which is the difference between fitting in 24 GB and not.
 
@@ -112,7 +110,7 @@ The headline: **naive sequential finetuning learns every task well (LA 73.4) and
 ends up able to do only the last one (ACC 17.8).** The accuracy matrix is a clean
 diagonal with zeros everywhere else — `results/02_naive_matrix.png`.
 
-Things worth pointing at on camera:
+Things worth pointing at:
 
 - **Replay wins on effort-per-point.** 500 stored examples and 4 replayed slots per
   batch — no extra loss term, no Fisher matrix, ~20 lines — recovers most of the gap.
@@ -128,7 +126,7 @@ Things worth pointing at on camera:
   The probe never visits the part of input space the old task lived in.
 - **Per-task LoRA tops the table partly because it is given the answer.** It needs
   the task id at test time to pick an adapter, which is a strictly easier problem
-  than every other method solves. Say so out loud.
+  than every other method solves.
 - **But the honest LoRA number is the real surprise of this repo.** Evaluate that
   same run with *one* adapter and no task labels (`last_adapter_only` in
   `results/07_lora.json`) and it still scores **69.7** — versus 17.8 for naive full
@@ -179,7 +177,7 @@ figures, so `08_compare.py` never has to retrain anything.
 the 0.5B model in bf16 peaks around 6 GB; a full 5-stage run is a few minutes of
 training plus evaluation. Nothing here needs more than one GPU.
 
-## Knobs worth turning on camera
+## Knobs worth turning
 
 - `--lam` in `04_ewc.py` — the stability/plasticity dial. Too small: forgetting.
   Too large: the model can't learn task 2 at all.

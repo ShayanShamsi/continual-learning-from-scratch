@@ -2,7 +2,7 @@
 
 Prints the whole task stream, one formatted example each, and then proves that the
 label mask really does hide the prompt from the loss. If this step is wrong, every
-number in the rest of the video is meaningless.
+number in the rest of the project is meaningless.
 
     python 00_data_explore.py
 """

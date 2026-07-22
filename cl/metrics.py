@@ -65,7 +65,7 @@ def summarize(matrix, zeroshot=None) -> dict:
 
 
 def format_matrix(matrix, tasks, zeroshot=None) -> str:
-    """Pretty ASCII table — this is what gets read out loud in the video."""
+    """Pretty ASCII table summarizing the accuracy matrix and derived metrics."""
     R = np.asarray(matrix, dtype=float)
     w = max(10, max(len(t) for t in tasks) + 2)
     lines = []

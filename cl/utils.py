@@ -40,7 +40,7 @@ class RunLog:
     """Collects everything one experiment produced, then writes results/<name>.json.
 
     The important field is `matrix`: matrix[i][j] is the accuracy on task j after
-    finishing training stage i. Every metric in the video is derived from it.
+    finishing training stage i. Every metric is derived from it.
     """
 
     def __init__(self, name: str, method: str, tasks, config=None):

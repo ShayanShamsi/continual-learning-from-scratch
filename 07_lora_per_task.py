@@ -3,8 +3,8 @@
 If each task gets its own small set of weights and the backbone never moves, then
 by construction nothing can be forgotten. Accuracy stays flat forever.
 
-The catch — and it is a big one, say it out loud in the video — is that at test
-time you must know WHICH task an input belongs to, in order to pick the adapter.
+The catch — and it is a big one — is that at test time you must know WHICH task an
+input belongs to, in order to pick the adapter.
 That is a strictly easier problem than the one the other methods solve. It is also
 why we report BOTH numbers here:
 

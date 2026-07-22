@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproduce every experiment in the video, in order, then build the comparison.
+# Reproduce every experiment, in order, then build the comparison.
 #
 #   bash run_all.sh            # run remotely on the GPU box, pull results back
 #   bash run_all.sh --local    # run here (needs a CUDA GPU)

@@ -1,7 +1,7 @@
 """Step 8 — put every method side by side.
 
 Reads the JSON logs written by 02-07 (no training happens here) and produces the
-closing table and figure of the video.
+final comparison table and figure.
 
     python 08_compare.py
 """
@@ -15,7 +15,7 @@ from cl.metrics import format_matrix, summarize
 from cl.plotting import plot_comparison, plot_curves, plot_matrix
 from cl.utils import RESULTS_DIR
 
-# Display order and human-readable names, matching the order they appear in the video.
+# Display order and human-readable names, matching the order they're introduced.
 LABELS = {
     "02_naive": "Naive sequential",
     "04_ewc": "EWC",
@@ -72,7 +72,7 @@ def main():
         print("#" * 78)
         print(format_matrix(r["matrix"], tasks, zeroshot=zs))
 
-    # Markdown table — paste straight into the video description / README.
+    # Markdown table — paste straight into the README.
     print("\n\n## Comparison\n")
     print("| method | avg acc | learning acc | backward transfer | forgetting |")
     print("|---|---|---|---|---|")

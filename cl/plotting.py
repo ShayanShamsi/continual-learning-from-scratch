@@ -1,4 +1,4 @@
-"""Figures for the video.
+"""Figures.
 
 Two forms, each chosen for its job:
 
